@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { User } from "@supabase/supabase-js";
-import { GraduationCap, LogOut, Menu, User as UserIcon, X, BookOpen, LayoutDashboard } from "lucide-react";
+import { GraduationCap, LogOut, Menu, User as UserIcon, X, BookOpen, LayoutDashboard, Shield } from "lucide-react";
 
 export function Header() {
   const [user, setUser] = useState<User | null>(null);
@@ -60,6 +60,15 @@ export function Header() {
                   <LayoutDashboard className="h-4 w-4" />
                   Dashboard
                 </Link>
+                {role === "admin" && (
+                  <Link
+                    href="/admin"
+                    className="text-red-600 hover:text-red-700 transition font-medium flex items-center gap-1"
+                  >
+                    <Shield className="h-4 w-4" />
+                    Admin
+                  </Link>
+                )}
                 <Link href="/profile" className="text-gray-600 hover:text-violet-600 transition font-medium flex items-center gap-1">
                   <UserIcon className="h-4 w-4" />
                   Perfil
@@ -106,6 +115,11 @@ export function Header() {
                   <Link href={role === "instructor" ? "/instructor/dashboard" : "/dashboard"} className="text-gray-600 hover:text-violet-600 transition font-medium" onClick={() => setMenuOpen(false)}>
                     Dashboard
                   </Link>
+                  {role === "admin" && (
+                    <Link href="/admin" className="text-red-600 hover:text-red-700 transition font-medium" onClick={() => setMenuOpen(false)}>
+                      Admin
+                    </Link>
+                  )}
                   <Link href="/profile" className="text-gray-600 hover:text-violet-600 transition font-medium" onClick={() => setMenuOpen(false)}>
                     Perfil
                   </Link>
